@@ -24,7 +24,7 @@ export function Experience(): React.ReactElement {
               key={`${item.company}-${item.period}`}
               className="grid grid-cols-1 gap-6 border-b border-hairline py-8 lg:grid-cols-12 lg:gap-8"
             >
-              <div className="flex flex-col gap-1.5 lg:col-span-4">
+              <div className="flex min-w-0 flex-col gap-1.5 lg:col-span-4">
                 <span className="eyebrow text-muted-ink uppercase">
                   {item.period}
                 </span>
@@ -42,7 +42,7 @@ export function Experience(): React.ReactElement {
                 </div>
               </div>
 
-              <div className="lg:col-span-8">
+              <div className="min-w-0 lg:col-span-8">
                 <p className="text-[1.25rem] tracking-[-0.0125em] text-ink">
                   {item.role}
                 </p>

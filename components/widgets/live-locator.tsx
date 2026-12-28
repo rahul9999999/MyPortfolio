@@ -86,7 +86,7 @@ export function LiveLocator({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.12em] text-overlay-cream/65",
+        "inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] tracking-[0.12em] text-overlay-cream/65",
         className
       )}
     >

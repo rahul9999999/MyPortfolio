@@ -24,20 +24,20 @@ export function Capabilities(): React.ReactElement {
             const Icon = CAPABILITY_ICONS[i]
             return (
               <Reveal key={cap.title}>
-                <Card className="group flex h-full flex-col gap-5 rounded-lg border border-hairline bg-surface-card p-7 ring-0 transition-colors hover:border-hairline-strong">
+                <Card className="group flex h-full flex-col gap-5 rounded-lg border border-hairline bg-surface-card p-5 ring-0 transition-colors hover:border-hairline-strong sm:p-7">
                   <div className="flex items-start justify-between">
                     <span className="size-14 text-muted-ink transition-colors duration-300 group-hover:text-ink">
                       <Icon />
                     </span>
                     <span className="eyebrow text-muted-ink">{cap.num}</span>
                   </div>
-                  <h3 className="text-[1.625rem] tracking-[-0.0125em]">
+                  <h3 className="text-[1.5rem] tracking-[-0.0125em] sm:text-[1.625rem]">
                     {cap.title}
                   </h3>
                   <p className="text-[15px] leading-[1.6] text-body">
                     {cap.body}
                   </p>
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-hairline-soft pt-4">
+                  <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 border-t border-hairline-soft pt-4 min-[380px]:grid-cols-2">
                     {cap.items.map((item) => (
                       <li
                         key={item}

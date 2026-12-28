@@ -75,17 +75,17 @@ export function Stack(): React.ReactElement {
             <Card className="overflow-hidden rounded-lg border border-hairline bg-surface-card p-0 ring-0">
               <div
                 ref={editorRef}
-                className="flex items-center gap-2.5 border-b border-hairline bg-canvas-soft px-4 py-3 font-mono text-[11px] text-muted-ink"
+                className="flex min-w-0 items-center gap-2.5 border-b border-hairline bg-canvas-soft px-4 py-3 font-mono text-[11px] text-muted-ink"
               >
-                <span className="flex gap-1.5" aria-hidden>
+                <span className="flex shrink-0 gap-1.5" aria-hidden>
                   <span className="size-2.5 rounded-full bg-term-red" />
                   <span className="size-2.5 rounded-full bg-term-yellow" />
                   <span className="size-2.5 rounded-full bg-term-green" />
                 </span>
-                <span className="ml-1.5 tracking-[0.04em]">
+                <span className="ml-1.5 min-w-0 truncate tracking-[0.04em]">
                   ~/rahul-panda / stack.config.ts
                 </span>
-                <span className="ml-auto flex items-center gap-1.5 text-muted-soft">
+                <span className="ml-auto flex shrink-0 items-center gap-1.5 text-muted-soft">
                   <motion.span
                     aria-hidden
                     className={cn(
@@ -133,10 +133,10 @@ export function Stack(): React.ReactElement {
                         <motion.li
                           key={name}
                           variants={lineItem}
-                          className="group/row flex items-baseline gap-2 font-mono text-[13px] text-ink"
+                          className="group/row flex items-baseline justify-between gap-3 font-mono text-[13px] text-ink"
                         >
-                          <span>{name}</span>
-                          <span className="ml-auto text-[10px] tracking-[0.08em] text-muted-ink uppercase transition-colors group-hover/row:text-ink">
+                          <span className="min-w-0">{name}</span>
+                          <span className="ml-auto shrink-0 text-right text-[10px] tracking-[0.08em] text-muted-ink uppercase transition-colors group-hover/row:text-ink">
                             {tag}
                           </span>
                         </motion.li>

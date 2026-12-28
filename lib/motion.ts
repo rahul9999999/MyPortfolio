@@ -12,4 +12,4 @@ export const staggerParent: Variants = {
   show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
 }
 
-export const viewportOnce = { once: true, margin: "-80px" } as const
+export const viewportOnce = { once: true, amount: "some" } as const

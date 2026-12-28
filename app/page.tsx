@@ -43,7 +43,7 @@ export default async function Page(): Promise<React.ReactElement> {
   const weather = await getWeather(location)
 
   return (
-    <main className="relative">
+    <main className="relative overflow-x-clip">
       <Hero location={location} weather={weather} />
       <PracticeStrip />
       <SelectedWork />

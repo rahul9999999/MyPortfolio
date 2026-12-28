@@ -51,12 +51,12 @@ export function Contact(): React.ReactElement {
               {ABOUT_META.map(([k, v]) => (
                 <div
                   key={k}
-                  className="flex items-baseline justify-between gap-4 border-b border-hairline py-4 font-mono text-[12.5px]"
+                  className="flex flex-col gap-1 border-b border-hairline py-4 font-mono text-[12.5px] min-[440px]:flex-row min-[440px]:items-baseline min-[440px]:justify-between min-[440px]:gap-4"
                 >
-                  <dt className="text-[11px] tracking-[0.08em] text-muted-ink uppercase">
+                  <dt className="shrink-0 text-[11px] tracking-[0.08em] text-muted-ink uppercase">
                     {k}
                   </dt>
-                  <dd className="text-ink">{v}</dd>
+                  <dd className="text-ink min-[440px]:text-right">{v}</dd>
                 </div>
               ))}
             </Reveal>
@@ -99,7 +99,7 @@ export function Contact(): React.ReactElement {
                 I&apos;ll respond promptly.
               </Reveal>
 
-              <Reveal className="mt-9 inline-flex flex-wrap gap-3 lg:justify-end">
+              <Reveal className="mt-9 flex flex-col gap-3 sm:inline-flex sm:flex-row sm:flex-wrap lg:justify-end">
                 <Button
                   asChild
                   className="h-11 rounded-md bg-primary px-5 text-sm font-medium text-on-primary hover:bg-primary-active"

@@ -54,7 +54,7 @@ export function SectionHead({
         <h2
           id={titleId}
           className={cn(
-            "max-w-[20ch] text-[clamp(2rem,4.4vw,2.75rem)] tracking-[-0.025em]",
+            "max-w-[20ch] text-[clamp(1.75rem,4.4vw,2.75rem)] tracking-[-0.025em]",
             hiddenTitle && "sr-only"
           )}
         >

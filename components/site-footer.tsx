@@ -8,8 +8,8 @@ export function SiteFooter(): React.ReactElement {
   return (
     <footer className="bg-canvas pt-14 pb-10">
       <SectionShell>
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-5 md:gap-x-8">
-          <div className="col-span-2 md:col-span-2">
+        <div className="grid grid-cols-1 gap-8 min-[460px]:grid-cols-2 md:grid-cols-5 md:gap-x-8">
+          <div className="min-w-0 min-[460px]:col-span-2">
             <Link
               href="#hero"
               className="inline-flex items-baseline gap-1.5 text-[15px] font-medium tracking-[-0.01em] text-ink"
@@ -24,7 +24,7 @@ export function SiteFooter(): React.ReactElement {
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title}>
+            <div key={col.title} className="min-w-0">
               <h4 className="caption-uppercase mb-4 text-muted-ink">
                 {col.title}
               </h4>
@@ -32,12 +32,12 @@ export function SiteFooter(): React.ReactElement {
                 {col.links.map(([label, href]) => {
                   const isExternal = href.startsWith("http")
                   return (
-                    <li key={label}>
+                    <li key={label} className="min-w-0">
                       <Link
                         href={href}
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
-                        className="text-sm text-body transition-colors hover:text-ink"
+                        className="inline-block max-w-full text-sm [overflow-wrap:anywhere] text-body transition-colors hover:text-ink"
                       >
                         {label}
                       </Link>
@@ -48,7 +48,7 @@ export function SiteFooter(): React.ReactElement {
             </div>
           ))}
 
-          <div>
+          <div className="min-w-0">
             <h4 className="caption-uppercase mb-4 text-muted-ink">Now</h4>
             <ul className="flex flex-col gap-2 text-sm">
               <li className="text-ink">Open to new roles</li>

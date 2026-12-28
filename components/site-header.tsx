@@ -213,7 +213,7 @@ export function SiteHeader(): React.ReactElement {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
-                "mx-4 mb-2 overflow-hidden rounded-2xl border p-2 sm:mx-10 md:hidden",
+                "mx-4 mb-2 max-h-[calc(100svh-5rem)] overflow-y-auto rounded-2xl border p-2 sm:mx-10 md:hidden",
                 styles.panel
               )}
             >

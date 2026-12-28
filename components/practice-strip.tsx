@@ -14,7 +14,7 @@ export function PracticeStrip(): React.ReactElement {
         {/* className={cn("mx-auto w-full max-w-[1240px] px-6 sm:px-10", className)} */}
         <RevealGroup
           as="ul"
-          className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5 lg:gap-0"
+          className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 min-[430px]:gap-6 md:grid-cols-3 lg:grid-cols-5 lg:gap-0"
         >
           {PRACTICE_AREAS.map((item, i) => (
             <Reveal

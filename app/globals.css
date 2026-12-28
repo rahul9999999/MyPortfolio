@@ -164,7 +164,7 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased overflow-x-clip;
     font-feature-settings: "ss01", "cv11";
     letter-spacing: -0.005em;
     }

@@ -118,7 +118,7 @@ function ProjectCard({
             />
           </div>
 
-          <div className="flex flex-col p-6 sm:p-7">
+          <div className="flex min-w-0 flex-col p-5 sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
               <span className="eyebrow text-muted-ink">/ {project.index}</span>
 
@@ -127,7 +127,7 @@ function ProjectCard({
               </span>
             </div>
 
-            <h3 className="mt-6 text-[1.625rem] tracking-[-0.0125em]">
+            <h3 className="mt-5 text-[1.5rem] tracking-[-0.0125em] sm:mt-6 sm:text-[1.625rem]">
               {project.title}
             </h3>
 
@@ -147,7 +147,7 @@ function ProjectCard({
               ))}
             </div>
 
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-hairline-soft pt-5">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline-soft pt-5 md:mt-auto">
               <Link
                 href={project.href}
                 target={project.href.startsWith("http") ? "_blank" : undefined}
@@ -453,7 +453,7 @@ export function SelectedWork(): React.ReactElement {
 
         <h2
           id="work-h"
-          className="mt-10 max-w-[20ch] text-[clamp(2rem,4.4vw,2.75rem)] tracking-[-0.025em]"
+          className="mt-10 max-w-[20ch] text-[clamp(1.75rem,4.4vw,2.75rem)] tracking-[-0.025em]"
         >
           Production platforms and web apps built with Next.js, React, and
           TypeScript.
@@ -467,12 +467,12 @@ export function SelectedWork(): React.ReactElement {
                 scroll strip below lg (sits above the card). */}
             <nav
               aria-label="Project list"
-              className="order-1 flex flex-col lg:col-span-3 lg:col-start-1 lg:row-start-1"
+              className="order-1 flex min-w-0 flex-col lg:col-span-3 lg:col-start-1 lg:row-start-1"
             >
               <ol
                 ref={labelStripRef}
                 className={cn(
-                  "flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1",
+                  "flex max-w-full snap-x snap-mandatory gap-2 overflow-x-auto pb-1",
                   "lg:snap-none lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0",
                   "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 )}
@@ -532,7 +532,7 @@ export function SelectedWork(): React.ReactElement {
             {/* Horizontal timeline — shown sm → lg, removed below 640px. */}
             <div
               aria-hidden
-              className="order-2 hidden w-full sm:block lg:hidden"
+              className="order-2 hidden w-full pb-5 sm:block lg:hidden"
             >
               <Timeline
                 orientation="horizontal"
@@ -543,7 +543,7 @@ export function SelectedWork(): React.ReactElement {
 
             {/* Card stack — content-sized grid cell so vertical/square cards on
                 small screens never clip. */}
-            <div className="relative isolate order-3 grid lg:col-span-8 lg:col-start-4 lg:row-start-1 lg:mt-2">
+            <div className="relative isolate order-3 grid min-w-0 lg:col-span-8 lg:col-start-4 lg:row-start-1 lg:mt-2">
               {PROJECTS.map((project, index) => (
                 <ProjectCard
                   key={project.title}

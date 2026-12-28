@@ -41,7 +41,7 @@ export function Approach(): React.ReactElement {
             <Reveal
               as="li"
               key={step.t}
-              className="group relative flex flex-col gap-3.5 border-b border-hairline px-6 py-7 transition-colors duration-300 last:border-b-0 hover:bg-surface-card md:border-b-0 lg:border-r lg:last:border-r-0 md:[&:nth-child(1)]:border-b lg:[&:nth-child(1)]:border-b-0 md:[&:nth-child(2)]:border-b lg:[&:nth-child(2)]:border-b-0 md:[&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:border-hairline lg:[&:nth-child(odd)]:border-r"
+              className="group relative flex flex-col gap-3.5 border-b border-hairline px-1 py-6 transition-colors duration-300 last:border-b-0 hover:bg-surface-card sm:px-6 sm:py-7 md:border-b-0 lg:border-r lg:last:border-r-0 md:[&:nth-child(1)]:border-b lg:[&:nth-child(1)]:border-b-0 md:[&:nth-child(2)]:border-b lg:[&:nth-child(2)]:border-b-0 md:[&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:border-hairline lg:[&:nth-child(odd)]:border-r"
             >
               <span
                 aria-hidden

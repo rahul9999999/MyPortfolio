@@ -118,7 +118,7 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
       ref={sectionRef}
       id="hero"
       aria-label="Introduction"
-      className="relative isolate h-svh max-h-[1080px] min-h-[680px] w-full overflow-hidden bg-overlay-ink text-overlay-cream"
+      className="relative isolate min-h-svh w-full overflow-hidden bg-overlay-ink text-overlay-cream lg:h-svh lg:max-h-[1080px] lg:min-h-[680px]"
     >
       {/* Background: video underneath, poster image fades out when video is ready. */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
@@ -170,15 +170,15 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
       />
 
       {/* Foreground */}
-      <div className="relative z-10 flex h-full flex-col">
+      <div className="relative z-10 flex min-h-svh flex-col lg:h-full lg:min-h-0">
         {/* Reserve space for the SiteHeader. */}
         <div className="h-16 shrink-0 sm:h-20" />
 
         {/* Editorial stack (left) */}
-        <div className="flex flex-1 items-center">
+        <div className="flex flex-1 items-center py-8 sm:py-0">
           {/* const CONTENT_FRAME = "mx-auto w-full max-w-[1480px] px-6 sm:px-10 lg:px-14" */}
           <div className={CONTENT_FRAME}>
-            <div className="max-w-[640px]">
+            <div className="max-w-[640px] pr-14 sm:pr-16 lg:pr-0">
               <motion.p
                 {...reveal(0.2)}
                 className="caption-uppercase text-overlay-cream/70"
@@ -188,7 +188,7 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
 
               <motion.h1
                 {...reveal(0.28)}
-                className="mt-5 text-[clamp(2.25rem,4.8vw,4.25rem)] leading-[1.04] tracking-[-0.03em]"
+                className="mt-4 text-[clamp(2rem,6vw,4.25rem)] leading-[1.04] tracking-[-0.03em] sm:mt-5"
               >
                 Modern web software,
                 <br />
@@ -236,7 +236,7 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
             the scene and swaps the background video + poster between day and
             night. Vertical offset lives on the wrapper so it survives the
             reveal's transform animation on the inner motion node. */}
-        <div className="absolute top-1/4 right-6 z-20 -translate-y-1/2 sm:right-10 lg:right-14">
+        <div className="absolute top-20 right-4 z-20 sm:top-1/4 sm:right-10 sm:-translate-y-1/2 lg:right-14">
           <motion.div {...reveal(0.55)}>
             <DayNightSwitch value={mode} onChange={setMode} />
           </motion.div>
@@ -265,13 +265,13 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
           >
             <motion.p
               {...reveal(0.7)}
-              className="inline-flex items-center gap-2 rounded-full border border-overlay-cream/20 bg-overlay-ink/40 px-3 py-1.5 font-mono text-[11px] tracking-[0.04em] text-overlay-cream/85 backdrop-blur-[2px]"
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-overlay-cream/20 bg-overlay-ink/40 px-3 py-1.5 font-mono text-[10.5px] tracking-[0.04em] text-overlay-cream/85 backdrop-blur-[2px] sm:text-[11px]"
             >
-              <span className="relative inline-flex size-1.5">
+              <span className="relative inline-flex size-1.5 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/70 opacity-75" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-success" />
               </span>
-              Available for Software Engineer roles · India / Remote
+              <span>Open to Software Engineer roles · India / Remote</span>
             </motion.p>
 
             {/* Locator follows the availability pill: stacked beneath it on
