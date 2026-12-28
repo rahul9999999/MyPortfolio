@@ -13,8 +13,6 @@
 
 > 🎉 **Do not forget to star the repo!** You're holding the complete, production-ready source code. This README walks you from an empty folder to a live site — even if you've never touched Next.js before. Take your time; every step is spelled out.
 
-> 📺 Prefer to follow along? The full build is on YouTube → **[Watch the tutorial](https://youtu.be/1qJEZVr6eXE)**
-
 ---
 
 ## ✨ Features
