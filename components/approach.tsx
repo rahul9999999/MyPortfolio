@@ -22,11 +22,11 @@ export function Approach(): React.ReactElement {
       <SectionShell>
         <SectionHead
           stacked
-          numeral="03"
+          numeral="04"
           label="Approach"
           aside="How I work"
           titleId="appr-h"
-          title="Four moves, in order. Most of the work is removing things before adding them."
+          title="Four steps from API contract to verified production performance."
         />
         <RevealGroup
           as="ol"

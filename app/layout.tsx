@@ -10,13 +10,18 @@ const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://codebucks.agency"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000")
+  ),
   title: {
-    default: "CodeBucks · Full-stack engineer, AI-first",
-    template: "%s · CodeBucks",
+    default: "Rahul Kumar Panda · Software Engineer & Full-Stack Developer",
+    template: "%s · Rahul Kumar Panda",
   },
   description:
-    "Full-stack engineer designing and shipping AI-native software from the inference layer to the last interaction.",
+    "Software Engineer and Full-Stack Developer specializing in Next.js, React.js, TypeScript, Redux Toolkit, RTK Query, and scalable web platforms.",
 }
 
 export const viewport: Viewport = {

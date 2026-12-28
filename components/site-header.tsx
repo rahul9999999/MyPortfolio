@@ -111,13 +111,13 @@ export function SiteHeader(): React.ReactElement {
         {/* Wordmark */}
         <Link
           href="/"
-          aria-label="CodeBucks, home"
+          aria-label="Rahul Panda, home"
           className={cn(
             "group inline-flex items-center gap-1.5 text-[15px] font-medium tracking-[-0.01em]",
             styles.wordmark
           )}
         >
-          <span>CodeBucks</span>
+          <span>Rahul Panda</span>
           <span
             aria-hidden
             className="size-1.5 rounded-full bg-primary transition-transform duration-500 ease-out group-hover:scale-125 group-hover:rotate-180"
@@ -128,7 +128,7 @@ export function SiteHeader(): React.ReactElement {
         <nav
           aria-label="Primary"
           className={cn(
-            "hidden items-center gap-8 text-[13.5px] md:flex",
+            "hidden items-center gap-6 text-[13.5px] md:flex lg:gap-8",
             styles.nav
           )}
         >

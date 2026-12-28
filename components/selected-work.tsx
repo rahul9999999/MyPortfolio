@@ -150,10 +150,18 @@ function ProjectCard({
             <div className="mt-auto flex items-center justify-between gap-3 border-t border-hairline-soft pt-5">
               <Link
                 href={project.href}
+                target={project.href.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  project.href.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
                 tabIndex={isActive ? undefined : -1}
                 className="group/link inline-flex items-center gap-2 border-b border-transparent pb-0.5 text-sm font-medium text-ink transition-[gap,border-color] hover:gap-3 hover:border-ink"
               >
-                View case study
+                {project.href.startsWith("http")
+                  ? "Visit live site"
+                  : "View project"}
                 <ArrowUpRightIcon
                   size={14}
                   weight="bold"
@@ -439,7 +447,7 @@ export function SelectedWork(): React.ReactElement {
           </div>
 
           <span className="hidden font-mono text-[11px] tracking-[0.1em] text-muted-ink uppercase md:block">
-            2024–2025
+            2024–2026
           </span>
         </div>
 
@@ -447,8 +455,8 @@ export function SelectedWork(): React.ReactElement {
           id="work-h"
           className="mt-10 max-w-[20ch] text-[clamp(2rem,4.4vw,2.75rem)] tracking-[-0.025em]"
         >
-          A focused set of recent AI products and systems, each shipped to real
-          users.
+          Production platforms and web apps built with Next.js, React, and
+          TypeScript.
         </h2>
       </SectionShell>
 

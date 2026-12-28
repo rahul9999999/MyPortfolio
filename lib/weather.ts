@@ -5,7 +5,8 @@
 // revalidation window.
 import type { GeoLocation } from "@/lib/location"
 
-const TEMP_UNIT: "celsius" | "fahrenheit" = "fahrenheit"
+export type TempUnit = "celsius" | "fahrenheit"
+export const TEMP_UNIT: TempUnit = "celsius"
 
 // 6 hours. Each unique coordinate's fetch is served from the Data Cache for
 // this long.

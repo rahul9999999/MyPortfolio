@@ -6,15 +6,7 @@ import { motion, type HTMLMotionProps } from "motion/react"
 import { revealVariants, staggerParent, viewportOnce } from "@/lib/motion"
 
 type RevealTag =
-  | "div"
-  | "span"
-  | "p"
-  | "ul"
-  | "ol"
-  | "li"
-  | "dl"
-  | "blockquote"
-  | "h2"
+  "div" | "span" | "p" | "ul" | "ol" | "li" | "dl" | "blockquote" | "h2"
 
 type RevealProps = HTMLMotionProps<"div"> & {
   /** Underlying motion element. Defaults to `div`. */

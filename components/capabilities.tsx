@@ -12,11 +12,11 @@ export function Capabilities(): React.ReactElement {
       <SectionShell>
         <SectionHead
           stacked
-          numeral="02"
+          numeral="03"
           label="Capabilities"
           aside="What I do"
           titleId="cap-h"
-          title="Three practices that compound engineering, AI systems, and interface design."
+          title="Three disciplines combining frontend architecture, type-safe APIs, and full-stack delivery."
         />
 
         <RevealGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

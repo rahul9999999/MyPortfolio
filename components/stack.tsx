@@ -52,22 +52,22 @@ export function Stack(): React.ReactElement {
       <SectionShell>
         <SectionHead
           stacked
-          numeral="04"
+          numeral="05"
           label="Stack"
           aside="Tools / 2026"
           titleId="stack-h"
-          title="A small, durable toolchain I trust to take an idea all the way to production."
+          title="A proven, type-safe toolchain built for fast iteration and dependable releases."
         />
 
         <RevealGroup className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h3 className="text-[1.625rem] tracking-[-0.0125em]">
-              A boring stack, on purpose.
+              Predictable tools, clean contracts.
             </h3>
             <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-body">
-              Stable defaults, opinionated where it matters, and replaceable
-              where it doesn&apos;t. The result is a product that ships faster
-              the second time and the tenth time.
+              From Next.js and TypeScript on the frontend to RTK Query caching,
+              Zod validation, Node.js APIs, and Apache JMeter load testing—every
+              layer works together cleanly.
             </p>
           </Reveal>
 
@@ -83,7 +83,7 @@ export function Stack(): React.ReactElement {
                   <span className="size-2.5 rounded-full bg-term-green" />
                 </span>
                 <span className="ml-1.5 tracking-[0.04em]">
-                  ~/codebucks / stack.config.ts
+                  ~/rahul-panda / stack.config.ts
                 </span>
                 <span className="ml-auto flex items-center gap-1.5 text-muted-soft">
                   <motion.span

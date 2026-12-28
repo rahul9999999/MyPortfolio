@@ -13,10 +13,13 @@ import {
 
 import { cn } from "@/lib/utils"
 import type { GeoLocation } from "@/lib/location"
-import type { Weather } from "@/lib/weather"
+import { TEMP_UNIT, type TempUnit, type Weather } from "@/lib/weather"
 
-const TEMP_UNIT: "celsius" | "fahrenheit" = "fahrenheit"
-const TEMP_SYMBOL = TEMP_UNIT === "fahrenheit" ? "°F" : "°C"
+const TEMP_SYMBOLS: Record<TempUnit, string> = {
+  celsius: "°C",
+  fahrenheit: "°F",
+}
+const TEMP_SYMBOL = TEMP_SYMBOLS[TEMP_UNIT]
 
 type IconComponent = React.ComponentType<{
   size?: number

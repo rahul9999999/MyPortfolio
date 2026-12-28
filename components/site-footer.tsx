@@ -11,15 +11,15 @@ export function SiteFooter(): React.ReactElement {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-5 md:gap-x-8">
           <div className="col-span-2 md:col-span-2">
             <Link
-              href="#top"
+              href="#hero"
               className="inline-flex items-baseline gap-1.5 text-[15px] font-medium tracking-[-0.01em] text-ink"
             >
               <span className="size-1.5 -translate-y-px rounded-full bg-primary" />
-              CodeBucks
+              Rahul Panda
             </Link>
             <p className="mt-3 max-w-[32ch] text-sm leading-[1.55] text-body">
-              Independent developer building AI-first SaaS products. Available
-              for selected engagements.
+              Software Engineer &amp; Full-Stack Developer crafting reliable
+              Next.js, React, and TypeScript applications.
             </p>
           </div>
 
@@ -29,16 +29,21 @@ export function SiteFooter(): React.ReactElement {
                 {col.title}
               </h4>
               <ul className="flex flex-col gap-2">
-                {col.links.map(([label, href]) => (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      className="text-sm text-body transition-colors hover:text-ink"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
+                {col.links.map(([label, href]) => {
+                  const isExternal = href.startsWith("http")
+                  return (
+                    <li key={label}>
+                      <Link
+                        href={href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="text-sm text-body transition-colors hover:text-ink"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           ))}
@@ -46,23 +51,25 @@ export function SiteFooter(): React.ReactElement {
           <div>
             <h4 className="caption-uppercase mb-4 text-muted-ink">Now</h4>
             <ul className="flex flex-col gap-2 text-sm">
-              <li className="text-ink">Q3 2026 · 2 slots</li>
-              <li className="text-body">Remote · India</li>
+              <li className="text-ink">Open to new roles</li>
+              <li className="text-body">Bhubaneswar · India</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-hairline-soft pt-6 font-mono text-[11px] tracking-[0.06em] text-muted-ink">
           <span>
-            © {year} · Designed &amp; built with care by{" "}
+            © {year} · Built by{" "}
             <Link
-              href="https://codebucks.agency"
+              href="https://github.com/rahul9999999"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-body transition-colors hover:text-ink"
             >
-              CodeBucks
+              Rahul Kumar Panda
             </Link>
           </span>
-          <span>last updated 07 / 26</span>
+          <span>last updated 12 / 26</span>
         </div>
       </SectionShell>
     </footer>

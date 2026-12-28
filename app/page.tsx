@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Approach } from "@/components/approach"
 import { Capabilities } from "@/components/capabilities"
 import { Contact } from "@/components/contact"
+import { Experience } from "@/components/experience"
 import { Hero } from "@/components/hero"
 import { PracticeStrip } from "@/components/practice-strip"
 import { SelectedWork } from "@/components/selected-work"
@@ -10,9 +11,9 @@ import { Stack } from "@/components/stack"
 import { getLocation } from "@/lib/location"
 import { getWeather } from "@/lib/weather"
 
-const title = "CodeBucks · Full-stack engineer, AI-first"
+const title = "Rahul Kumar Panda · Software Engineer & Full-Stack Developer"
 const description =
-  "Full-stack engineer designing and shipping AI-native software from the inference layer to the last interaction."
+  "Software Engineer and Full-Stack Developer building production web applications with Next.js, React.js, TypeScript, Redux Toolkit, RTK Query, and Node.js."
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -24,24 +25,14 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/",
-    siteName: "CodeBucks",
+    siteName: "Rahul Kumar Panda",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1665,
-        height: 983,
-        alt: title,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    creator: "@code_bucks",
-    images: ["/og.png"],
   },
 }
 
@@ -56,6 +47,7 @@ export default async function Page(): Promise<React.ReactElement> {
       <Hero location={location} weather={weather} />
       <PracticeStrip />
       <SelectedWork />
+      <Experience />
       <Capabilities />
       <Approach />
       <Stack />

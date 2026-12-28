@@ -15,7 +15,7 @@ import { LiveLocator } from "@/components/widgets/live-locator"
 import { cn } from "@/lib/utils"
 import type { GeoLocation } from "@/lib/location"
 import type { Weather } from "@/lib/weather"
-import { TokenUsage as HeroWidget } from "@/components/widgets/token-usage"
+import { CareerSnapshot as HeroWidget } from "@/components/widgets/career-snapshot"
 
 // Day vs. night background media. The day clip is the bright blue-sky scene;
 // the night clip is the warm golden-hour scene. Posters are the first frame of
@@ -183,16 +183,16 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
                 {...reveal(0.2)}
                 className="caption-uppercase text-overlay-cream/70"
               >
-                Full-stack · AI-first engineer
+                Software Engineer · Full-Stack &amp; Frontend
               </motion.p>
 
               <motion.h1
                 {...reveal(0.28)}
                 className="mt-5 text-[clamp(2.25rem,4.8vw,4.25rem)] leading-[1.04] tracking-[-0.03em]"
               >
-                Modern software,
+                Modern web software,
                 <br />
-                built to think,
+                built for scale,
                 <br />
                 shipped end&#8209;to&#8209;end.
               </motion.h1>
@@ -201,9 +201,10 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
                 {...reveal(0.38)}
                 className="mt-6 max-w-[560px] text-[15px] leading-[1.6] text-overlay-cream/80 sm:text-base"
               >
-                I&apos;m CodeBucks, a full-stack engineer designing and shipping
-                AI-native products from the inference layer to the last
-                interaction.
+                I&apos;m Rahul Kumar Panda, a software engineer with nearly 2
+                years of experience building production Next.js, React, and
+                TypeScript platforms—from type-safe forms and RTK Query state to
+                API performance.
               </motion.p>
 
               <motion.div
@@ -270,7 +271,7 @@ export function Hero({ location, weather }: HeroProps): React.ReactElement {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/70 opacity-75" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-success" />
               </span>
-              Available for new work · Q3 2026
+              Available for Software Engineer roles · India / Remote
             </motion.p>
 
             {/* Locator follows the availability pill: stacked beneath it on

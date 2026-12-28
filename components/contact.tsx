@@ -30,7 +30,7 @@ export function Contact(): React.ReactElement {
       <section id="about" aria-labelledby="about-h" className="py-20 sm:py-28">
         <SectionShell>
           <SectionHead
-            numeral="05"
+            numeral="06"
             label="About"
             aside="Who"
             titleId="about-h"
@@ -41,9 +41,9 @@ export function Contact(): React.ReactElement {
             <Reveal as="blockquote" className="lg:col-span-8">
               <p className="max-w-[22ch] text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.25] tracking-[-0.02em] text-ink">
                 I&apos;m a developer who cares about both the{" "}
-                <span className="text-ink">system</span> and the{" "}
-                <span className="text-ink">surface</span>: the architecture
-                users never see, and the interface they feel every second.
+                <span className="text-ink">contract</span> and the{" "}
+                <span className="text-ink">interface</span>: type-safe state and
+                API synchronization underneath, fast responsive UI on top.
               </p>
             </Reveal>
 
@@ -79,7 +79,7 @@ export function Contact(): React.ReactElement {
                 as="span"
                 className="eyebrow flex items-center gap-3 text-muted-ink uppercase lg:justify-end"
               >
-                <span>06</span>
+                <span>07</span>
                 <span className="text-ink">Contact</span>
               </Reveal>
               <Reveal
@@ -87,15 +87,16 @@ export function Contact(): React.ReactElement {
                 id="contact-h"
                 className="mt-6 max-w-[18ch] text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.25] tracking-[-0.02em] lg:ml-auto"
               >
-                Have an AI product, SaaS idea, or workflow worth building?
+                Looking for a frontend or full-stack engineer to ship reliable
+                web products?
               </Reveal>
               <Reveal
                 as="p"
                 className="mt-5 max-w-[48ch] text-base text-body lg:ml-auto"
               >
-                Send a short brief. I&apos;ll help turn it into a focused,
-                shippable product, usually within a couple of days, sometimes
-                the same one.
+                I&apos;m open to Software Engineer and Frontend / Full-Stack
+                opportunities. Reach out by email, phone, or LinkedIn and
+                I&apos;ll respond promptly.
               </Reveal>
 
               <Reveal className="mt-9 inline-flex flex-wrap gap-3 lg:justify-end">
@@ -103,12 +104,8 @@ export function Contact(): React.ReactElement {
                   asChild
                   className="h-11 rounded-md bg-primary px-5 text-sm font-medium text-on-primary hover:bg-primary-active"
                 >
-                  <Link
-                    href="mailto:codebucks27@gmail.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Start a conversation
+                  <Link href="mailto:rahulkumarpanda999@gmail.com">
+                    Email me
                     <ArrowUpRightIcon size={14} weight="bold" />
                   </Link>
                 </Button>
@@ -117,7 +114,14 @@ export function Contact(): React.ReactElement {
                   variant="outline"
                   className="h-11 rounded-md border-hairline-strong bg-surface-card px-5 text-sm font-medium text-ink hover:bg-canvas-soft"
                 >
-                  <Link href="#">Book a 20-min intro</Link>
+                  <Link
+                    href="https://www.linkedin.com/in/rahul-kumar-panda-84586322b"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Connect on LinkedIn
+                    <ArrowUpRightIcon size={14} weight="bold" />
+                  </Link>
                 </Button>
               </Reveal>
             </RevealGroup>

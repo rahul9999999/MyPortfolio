@@ -2,18 +2,15 @@
  * Centralized site copy.
  *
  * This file holds the repeating, list-shaped content rendered across the
- * portfolio — nav links, projects, capabilities, the stack, footer columns,
- * and so on. One-off strings (headlines, section intros, CTA labels) stay
- * inline in their components; only data with a repeating pattern lives here so
- * it's easy to edit, translate, or hand off in one place.
- *
- * Each export is consumed by the component named in its comment.
+ * portfolio — nav links, projects, experience, education, capabilities, stack,
+ * footer columns, and the hero career snapshot.
  */
 
 // --- Site header ----------------------------------------------------------
 // components/site-header.tsx — primary + mobile nav.
 export const NAV_LINKS = [
   { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
   { label: "Capabilities", href: "#capabilities" },
   { label: "Approach", href: "#process" },
   { label: "Stack", href: "#stack" },
@@ -23,11 +20,11 @@ export const NAV_LINKS = [
 // --- Practice strip -------------------------------------------------------
 // components/practice-strip.tsx — the thin band of practice areas.
 export const PRACTICE_AREAS = [
-  { k: "01", v: "AI SaaS products" },
-  { k: "02", v: "Full-stack systems" },
-  { k: "03", v: "Workflow automation" },
-  { k: "04", v: "Product UI" },
-  { k: "05", v: "API-first architecture" },
+  { k: "01", v: "Next.js & React.js" },
+  { k: "02", v: "TypeScript systems" },
+  { k: "03", v: "Redux & RTK Query" },
+  { k: "04", v: "Zod form validation" },
+  { k: "05", v: "Full-stack & JMeter QA" },
 ] as const
 
 // --- Selected work --------------------------------------------------------
@@ -47,70 +44,120 @@ export type Project = {
 export const PROJECTS: readonly Project[] = [
   {
     index: "01",
-    title: "AI Interior Design Platform",
+    title: "Near Delight Seller",
     description:
-      "A workflow-driven SaaS product for interior designers and architects, combining image transformation, regional processing, and public API delivery.",
-    year: "2025",
-    status: "Live · v3.2",
-    tags: ["AI SaaS", "Image workflows", "API", "B2B"],
-    href: "#",
-    image: "/assets/projects/interior-design-platform.png",
+      "Merchant-facing web portal enabling restaurant partners on a zero-commission food platform to manage accounts, menus, and live orders with Zod-validated workflows and automated RTK Query caching.",
+    year: "2026",
+    status: "Live · Production",
+    tags: ["Next.js", "TypeScript", "RTK Query", "Zod"],
+    href: "https://seller.neardelight.com",
+    image: "/assets/projects/near-delight-seller.png",
     imageAlt:
-      "Interior design platform UI showing a before/after room render with a materials palette and a generate-design control bar.",
+      "Near Delight Seller merchant portal UI showing live order queues, paginated restaurant order tables, filtering controls, and validated multi-step menu setup.",
   },
   {
     index: "02",
-    title: "AI Headshot Generator",
+    title: "Artisans' Wizard",
     description:
-      "A polished consumer and team headshot experience with model training, image editing, credits, and premium generation flows.",
+      "Digital e-commerce seller platform connecting local artisans and micro-entrepreneurs with online markets, featuring modular product, catalog, inventory, onboarding, and order management interfaces.",
     year: "2025",
-    status: "Live",
-    tags: ["AI Images", "Product UX", "Credits", "Teams"],
-    href: "#",
-    image: "/assets/projects/headshot-generator.png",
+    status: "Live · Production",
+    tags: ["Next.js", "Redux Toolkit", "Tailwind CSS", "E-Commerce"],
+    href: "https://www.artisanswizard.com",
+    image: "/assets/projects/artisans-wizard.png",
     imageAlt:
-      "AI headshot generator UI with a grid of generated professional portraits, style and lighting controls, and a credits counter.",
+      "Artisans' Wizard seller workspace UI showing a curated artisan product catalog, stock inventory levels, and structured seller onboarding panel.",
   },
   {
     index: "03",
-    title: "Automation & Agent Systems",
+    title: "MovieBuzz",
     description:
-      "Internal tools, workflow engines, and agent-backed systems designed to reduce manual operations and speed up product execution.",
+      "Responsive movie discovery application powered by the TMDB REST API for catalog browsing, live search, and rich film detail views with modular, component-scoped SCSS and clean loading states.",
     year: "2024",
-    status: "Private",
-    tags: ["Automation", "Agents", "Workflows", "Infra"],
-    href: "#",
-    image: "/assets/projects/automation-agent-systems.png",
+    status: "Live · Vercel",
+    tags: ["React.js", "SCSS", "TMDB API", "Responsive UI"],
+    href: "https://movie-buzz-nine.vercel.app",
+    image: "/assets/projects/movie-buzz.png",
     imageAlt:
-      "Dark automation dashboard showing an agent workflow node graph alongside a live event stream and run log.",
-  },
-  {
-    index: "04",
-    title: "Document Intelligence",
-    description:
-      "Extraction, classification, and review tooling that turns dense unstructured documents into structured, queryable records.",
-    year: "2024",
-    status: "Live",
-    tags: ["NLP", "Extraction", "Review UX", "Pipelines"],
-    href: "#",
-    image: "/assets/projects/document-intelligence.png",
-    imageAlt:
-      "Document intelligence UI extracting structured fields from an invoice, with a review queue and confidence indicators.",
-  },
-  {
-    index: "05",
-    title: "Data Labeling Platform",
-    description:
-      "A collaborative annotation surface with quality controls, reviewer queues, and exports tuned for fast model iteration.",
-    year: "2023",
-    status: "Live",
-    tags: ["Labeling", "Collaboration", "QA", "Tooling"],
-    href: "#",
-    image: "/assets/projects/data-labeling-platform.png",
-    imageAlt:
-      "Data labeling platform annotating a room scene with bounding boxes, a reviewer queue, and a quality score panel.",
+      "MovieBuzz web interface displaying a dark cinema-inspired film discovery grid, search bar, rating badges, and movie detail preview.",
   },
 ]
+
+// --- Experience & education -----------------------------------------------
+// components/experience.tsx — work history and academic background.
+export type ExperienceItem = {
+  period: string
+  company: string
+  location: string
+  role: string
+  badge: string
+  summary: string
+  highlights: readonly string[]
+  stack: readonly string[]
+}
+
+export const EXPERIENCE: readonly ExperienceItem[] = [
+  {
+    period: "Aug 2025 – Nov 2026",
+    company: "Sabhyasha Retail Tech Pvt. Ltd.",
+    location: "Bhubaneswar, India",
+    role: "Frontend Developer",
+    badge: "Full-Time",
+    summary:
+      "Architected and maintained production web features across the Near Delight (Food & Seller) and Artisans' Wizard platforms.",
+    highlights: [
+      "Built modular UI components, dashboards, paginated tables, forms, and dynamic filtering interfaces with Next.js, React.js, TypeScript, and Tailwind CSS.",
+      "Integrated RESTful APIs via RTK Query and managed global state with Redux Toolkit using automated cache invalidation and structured loading/error handling.",
+      "Implemented multi-step forms and strict type-safe schema validation with React Hook Form and Zod to guarantee payload integrity.",
+      "Collaborated with backend engineers on API contract alignment and executed load & performance testing with Apache JMeter to resolve latency bottlenecks.",
+    ],
+    stack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Redux Toolkit",
+      "RTK Query",
+      "React Hook Form",
+      "Zod",
+      "Apache JMeter",
+    ],
+  },
+  {
+    period: "Apr 2025 – Jul 2025",
+    company: "Sabhyasha Retail Tech Pvt. Ltd.",
+    location: "Bhubaneswar, India",
+    role: "Frontend Developer Intern",
+    badge: "Converted to Full-Time",
+    summary:
+      "Developed responsive UI screens and reusable components while shipping API integrations and bug fixes in a collaborative PR workflow.",
+    highlights: [
+      "Built responsive UI screens and reusable frontend components using React.js, JavaScript (ES6+), and Tailwind CSS.",
+      "Integrated REST APIs, resolved UI and state issues, and followed Git/GitHub pull-request workflows—earning conversion to a full-time Frontend Developer role.",
+    ],
+    stack: [
+      "React.js",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "RESTful APIs",
+      "Git / GitHub",
+    ],
+  },
+]
+
+export const EDUCATION = [
+  {
+    period: "2024",
+    degree: "B.Tech in Computer Science and Engineering",
+    institution: "Vignan Institute of Technology and Management (BPUT)",
+    location: "Berhampur, Odisha",
+  },
+  {
+    period: "2019",
+    degree: "Higher Secondary (+2 Science, CHSE)",
+    institution: "Gayatri Junior College",
+    location: "Berhampur, Odisha",
+  },
+] as const
 
 // --- Capabilities ---------------------------------------------------------
 // components/capabilities.tsx — the three practice cards. Cards map to the
@@ -118,41 +165,41 @@ export const PROJECTS: readonly Project[] = [
 export const CAPABILITIES = [
   {
     num: "— 01",
-    title: "Product engineering",
-    body: "End-to-end SaaS systems built for actual production load. Type-safe APIs, predictable data layers, and a frontend that survives real users without ceremony.",
+    title: "Frontend & UI engineering",
+    body: "Modular, mobile-first interfaces built for daily production workflows. Reusable component libraries, paginated tables, dynamic filtering, and responsive layouts.",
     items: [
       "Next.js",
-      "Hono / tRPC",
-      "Postgres",
-      "Drizzle",
-      "Stripe",
-      "Edge / Workers",
+      "React.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "SCSS",
     ],
   },
   {
     num: "— 02",
-    title: "AI workflow systems",
-    body: "Image, text, and agent pipelines that respect latency, cost, and failure modes. The hard parts — queues, retries, observability — built in from day one.",
+    title: "State, APIs & validation",
+    body: "Predictable client-server synchronization backed by strict TypeScript contracts. Automated API cache invalidation, multi-step forms, and schema-safe payloads.",
     items: [
-      "OpenAI",
-      "Replicate",
-      "Vercel AI SDK",
-      "Inngest",
-      "Queues",
-      "Vector DBs",
+      "Redux Toolkit",
+      "RTK Query",
+      "React Hook Form",
+      "Zod",
+      "RESTful APIs",
+      "API Caching",
     ],
   },
   {
     num: "— 03",
-    title: "Interface design",
-    body: "Calm, opinionated product UI with restraint. Typography, hierarchy, and motion treated as engineering disciplines — not decoration applied at the end.",
+    title: "Full-stack & load testing",
+    body: "End-to-end backend familiarity paired with systematic performance verification. From Node.js services and databases to JMeter load tests that catch latency early.",
     items: [
-      "Design systems",
-      "Tailwind",
-      "Radix / shadcn",
-      "Framer Motion",
-      "Figma",
-      "Prototyping",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Firebase",
+      "Apache JMeter",
+      "Postman",
     ],
   },
 ] as const
@@ -162,23 +209,23 @@ export const CAPABILITIES = [
 export const APPROACH_STEPS = [
   {
     k: "— Step 01",
-    t: "Understand the business goal",
-    d: "Before any UI or schema. What does this product change for the people using it, and how do we know it worked?",
+    t: "Align on API & data contracts",
+    d: "Review payloads, schemas, and edge cases with backend engineers upfront so client and server stay synchronized across release cycles.",
   },
   {
     k: "— Step 02",
-    t: "Design the smallest useful product",
-    d: "The shortest path between a real user and a real outcome. Everything else is deferred until the core is honest.",
+    t: "Structure modular, responsive UI",
+    d: "Break merchant dashboards, paginated tables, and onboarding flows into reusable, mobile-first components styled with Tailwind CSS.",
   },
   {
     k: "— Step 03",
-    t: "Build with production architecture",
-    d: "Type-safe from edge to database. Observability, retries, and migrations as first-class — not bolted on under pressure.",
+    t: "Enforce type-safe state & forms",
+    d: "Pair TypeScript, React Hook Form, and Zod validation with RTK Query cache invalidation for resilient, bug-free interactions.",
   },
   {
     k: "— Step 04",
-    t: "Refine until it feels effortless",
-    d: "The last 20% is where products stop feeling like demos. Latency, copy, motion, edge cases — sanded down until they disappear.",
+    t: "Verify performance under load",
+    d: "Inspect endpoints in Postman, fix state edge cases, and run Apache JMeter load tests to uncover and resolve latency bottlenecks.",
   },
 ] as const
 
@@ -186,41 +233,41 @@ export const APPROACH_STEPS = [
 // components/stack.tsx — the editor-mockup panes. Each item is [name, tag].
 export const STACK_PANES = [
   {
-    title: "Application",
+    title: "Frontend",
     items: [
       ["Next.js", "framework"],
+      ["React.js", "ui library"],
       ["TypeScript", "language"],
-      ["React 19", "ui"],
-      ["Tailwind CSS", "styling"],
-      ["Radix / shadcn", "primitives"],
+      ["JavaScript (ES6+)", "language"],
+      ["Tailwind CSS / SCSS", "styling"],
     ],
   },
   {
-    title: "Server & data",
+    title: "State & validation",
     items: [
-      ["Node.js / Hono", "runtime"],
-      ["Postgres", "database"],
-      ["Drizzle ORM", "data"],
-      ["Cloudflare", "edge"],
-      ["Vercel", "deploy"],
+      ["Redux Toolkit", "global state"],
+      ["RTK Query", "api caching"],
+      ["React Hook Form", "forms"],
+      ["Zod", "validation"],
+      ["HTML5 / CSS3", "web core"],
     ],
   },
   {
-    title: "AI & workflows",
+    title: "Backend & data",
     items: [
-      ["Vercel AI SDK", "orchestration"],
-      ["OpenAI / Anthropic", "models"],
-      ["Replicate", "image"],
-      ["Inngest", "workflows"],
+      ["Node.js", "runtime"],
+      ["Express.js", "api server"],
+      ["MongoDB", "database"],
+      ["Firebase", "platform"],
     ],
   },
   {
-    title: "Infra",
+    title: "Testing & workflow",
     items: [
-      ["Docker", "runtime"],
-      ["Resend", "email"],
-      ["Stripe", "payments"],
-      ["PostHog / Sentry", "observability"],
+      ["Apache JMeter", "load testing"],
+      ["Postman", "api testing"],
+      ["Git / GitHub", "version ctrl"],
+      ["Vercel", "deployment"],
     ],
   },
 ] as const
@@ -228,11 +275,11 @@ export const STACK_PANES = [
 // --- About ----------------------------------------------------------------
 // components/contact.tsx (About band) — the meta definition list. [key, value].
 export const ABOUT_META = [
-  ["Based", "India · GMT +5:30"],
-  ["Practice", "AI-first SaaS products"],
-  ["Years shipping", "6+"],
-  ["Availability", "Selected product builds"],
-  ["Engagements", "Fractional · Build · Advisory"],
+  ["Based", "Bhubaneswar, India · IST"],
+  ["Role", "Software Engineer · Full Stack"],
+  ["Experience", "~2 years · Sabhyasha Retail"],
+  ["Education", "B.Tech CSE · BPUT (2024)"],
+  ["Availability", "Open to full-time roles"],
 ] as const
 
 // --- Site footer ----------------------------------------------------------
@@ -242,6 +289,7 @@ export const FOOTER_COLUMNS = [
     title: "Site",
     links: [
       ["Work", "#work"],
+      ["Experience", "#experience"],
       ["Capabilities", "#capabilities"],
       ["Approach", "#process"],
       ["Stack", "#stack"],
@@ -251,34 +299,62 @@ export const FOOTER_COLUMNS = [
   {
     title: "Contact",
     links: [
-      ["codebucks.agency", "mailto:codebucks27@gmail.com"],
-      ["Start a project", "#contact"],
+      ["rahulkumarpanda999@gmail.com", "mailto:rahulkumarpanda999@gmail.com"],
+      ["+91-9348042524", "tel:+919348042524"],
+      ["Get in touch", "#contact"],
     ],
   },
   {
     title: "Social",
     links: [
-      ["GitHub ↗", "https://github.com/codebucks27"],
-      ["LinkedIn ↗", "https://www.linkedin.com/in/codebucks/"],
-      ["X / Twitter ↗", "https://x.com/code_bucks"],
+      ["GitHub ↗", "https://github.com/rahul9999999"],
+      ["LinkedIn ↗", "https://www.linkedin.com/in/rahul-kumar-panda-84586322b"],
+      ["Portfolio v1 ↗", "https://rahul9999999.github.io/Portfolio"],
     ],
   },
 ] as const
 
-// --- Token-usage widget ---------------------------------------------------
-// components/widgets/token-usage.tsx — sample usage rows.
-export type Vendor = "Anthropic" | "OpenAI" | "Google" | "Mistral"
-
-export type UsageRow = {
-  model: string
-  vendor: Vendor
-  tokens: number
-  costUsd: number
+// --- Career snapshot widget -----------------------------------------------
+// components/widgets/career-snapshot.tsx — floating hero card summarizing
+// verified resume tenure & milestones.
+export type SnapshotRow = {
+  label: string
+  tag: string
+  detail: string
+  months: number
 }
 
-export const TOKEN_USAGE: UsageRow[] = [
-  { model: "Opus 4.7", vendor: "Anthropic", tokens: 8_230_000, costUsd: 211 },
-  { model: "Sonnet 4.6", vendor: "Anthropic", tokens: 2_400_000, costUsd: 42 },
-  { model: "Haiku 4.5", vendor: "Anthropic", tokens: 1_140_000, costUsd: 19 },
-  { model: "GPT-5", vendor: "OpenAI", tokens: 730_000, costUsd: 12 },
-]
+export const CAREER_SNAPSHOT = {
+  periodLabel: "~2 yrs exp.",
+  headlineValue: "20 mo",
+  headlineUnit: "in production",
+  footerLabel: "Bhubaneswar, IN",
+  footerHref: "#experience",
+  footerLinkLabel: "View timeline",
+  rows: [
+    {
+      label: "Sabhyasha Retail",
+      tag: "Full-Time",
+      detail: "16 mo",
+      months: 16,
+    },
+    {
+      label: "Sabhyasha Retail",
+      tag: "Intern",
+      detail: "4 mo",
+      months: 4,
+    },
+    {
+      label: "Live Platforms",
+      tag: "Next.js · TS",
+      detail: "3 shipped",
+      months: 6,
+    },
+    {
+      label: "B.Tech CSE",
+      tag: "BPUT",
+      detail: "2024",
+      months: 4,
+    },
+  ] satisfies readonly SnapshotRow[],
+} as const
